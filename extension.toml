@@ -1,0 +1,11 @@
+id = "hey-LISTEN"
+name = "Hey, LISTEN"
+version = "0.0.1"
+schema_version = 1
+authors = ["Artur A. Galstyan <mail@arturgalstyan.dev>"]
+description = "Hey, Watch out!"
+repository = "https://github.com/Artur-Galstyan/hey-listen"
+
+[language_servers.hey-listen]
+name = "Hey, listen!"
+languages = ["Go"]

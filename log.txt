@@ -1,0 +1,19 @@
+[hey-LISTEN]2026/02/08 22:27:50 main.go:16: Hey LISTEN
+[hey-LISTEN]2026/02/08 22:27:50 main.go:33: Received method: initialize
+[hey-LISTEN]2026/02/08 22:27:50 main.go:41: Client Name: Zed, Client Version: 0.222.4+stable.147.b385025df963c9e8c3f74cc4dadb1c4b29b3c6f0
+[hey-LISTEN]2026/02/08 22:27:50 main.go:48: Sent the reply!
+[hey-LISTEN]2026/02/08 22:27:50 main.go:33: Received method: initialized
+[hey-LISTEN]2026/02/08 22:27:50 main.go:33: Received method: workspace/didChangeConfiguration
+[hey-LISTEN]2026/02/08 22:27:50 main.go:33: Received method: textDocument/didOpen
+[hey-LISTEN]2026/02/08 22:27:50 main.go:33: Received method: textDocument/didOpen
+[hey-LISTEN]2026/02/08 22:27:50 main.go:33: Received method: textDocument/didOpen
+[hey-LISTEN]2026/02/08 22:27:50 main.go:33: Received method: textDocument/didOpen
+[hey-LISTEN]2026/02/08 22:28:54 main.go:33: Received method: $/setTrace
+[hey-LISTEN]2026/02/08 22:28:55 main.go:33: Received method: $/setTrace
+[hey-LISTEN]2026/02/08 22:28:56 main.go:33: Received method: $/setTrace
+[hey-LISTEN]2026/02/08 22:31:46 main.go:33: Received method: workspace/didChangeConfiguration
+[hey-LISTEN]2026/02/08 22:31:46 main.go:33: Received method: workspace/didChangeConfiguration
+[hey-LISTEN]2026/02/08 22:31:46 main.go:33: Received method: workspace/didChangeConfiguration
+[hey-LISTEN]2026/02/08 22:31:46 main.go:33: Received method: workspace/didChangeConfiguration
+[hey-LISTEN]2026/02/08 22:32:25 main.go:33: Received method: workspace/didChangeConfiguration
+[hey-LISTEN]2026/02/08 22:32:25 main.go:33: Received method: workspace/didChangeConfiguration
