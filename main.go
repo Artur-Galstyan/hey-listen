@@ -35,19 +35,41 @@ func handleMessage(logger *log.Logger, method string, contents []byte) {
 	case "initialize":
 		var request lsp.InitializeRequest
 		err := json.Unmarshal(contents, &request)
+
 		if err != nil {
 			logger.Printf("Couldn't parse contents: %s", err)
 		}
-		logger.Printf("Client Name: %s, Client Version: %s", request.Params.ClientInfo.Name, request.Params.ClientInfo.Version)
 
+		logger.Printf("Client Name: %s, Client Version: %s", request.Params.ClientInfo.Name, request.Params.ClientInfo.Version)
 		msg := lsp.NewInitializeResponse(request.ID)
 		reply := rpc.EncodeMessage(msg)
 		writer := os.Stdout
 		writer.Write([]byte(reply))
 
 		logger.Print("Sent the reply!")
+	case "textDocument/didOpen":
+		var request lsp.DidOpenTextDocumentNotification
+		err := json.Unmarshal(contents, &request)
+		if err != nil {
+			logger.Printf("textDocument/didOpen: Couldn't parse contents: %s", err)
+		}
+		logger.Printf("textDocument/didOpen: %s", request.Params.TextDocument.URI)
+
+	case "textDocument/didChange":
+		var request lsp.DidChangeTextDocumentNotification
+		err := json.Unmarshal(contents, &request)
+		if err != nil {
+			logger.Printf("textDocument/didChange: Couldn't parse contents: %s", err)
+		}
+		for _, change := range request.Params.ContentChanges {
+			logger.Printf("textDocument/didChange: %s %s", request.Params.TextDocument.URI, change.Text)
+		}
+	case "textDocument/hover":
+		logger.Printf("textDocument/hover")
+		// var request lsp.DidChangeTextDocumentNotification
 
 	}
+
 }
 
 func getLogger(filename string) *log.Logger {
