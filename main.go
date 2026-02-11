@@ -3,6 +3,8 @@ package main
 import (
 	"bufio"
 	"encoding/json"
+	"fmt"
+	"io"
 	"log"
 	"os"
 
@@ -17,6 +19,8 @@ func main() {
 	scanner := bufio.NewScanner(os.Stdin)
 	scanner.Split(rpc.Split)
 
+	writer := os.Stdout
+
 	for scanner.Scan() {
 		msg := scanner.Bytes()
 		method, contents, err := rpc.DecodeMessage(msg)
@@ -25,11 +29,11 @@ func main() {
 			continue
 		}
 
-		handleMessage(logger, method, contents)
+		handleMessage(logger, writer, method, contents)
 	}
 }
 
-func handleMessage(logger *log.Logger, method string, contents []byte) {
+func handleMessage(logger *log.Logger, writer io.Writer, method string, contents []byte) {
 	logger.Printf("Received method: %s", method)
 	switch method {
 	case "initialize":
@@ -42,9 +46,7 @@ func handleMessage(logger *log.Logger, method string, contents []byte) {
 
 		logger.Printf("Client Name: %s, Client Version: %s", request.Params.ClientInfo.Name, request.Params.ClientInfo.Version)
 		msg := lsp.NewInitializeResponse(request.ID)
-		reply := rpc.EncodeMessage(msg)
-		writer := os.Stdout
-		writer.Write([]byte(reply))
+		writeResponse(writer, msg)
 
 		logger.Print("Sent the reply!")
 	case "textDocument/didOpen":
@@ -65,9 +67,35 @@ func handleMessage(logger *log.Logger, method string, contents []byte) {
 			logger.Printf("textDocument/didChange: %s %s", request.Params.TextDocument.URI, change.Text)
 		}
 	case "textDocument/hover":
-		logger.Printf("textDocument/hover")
-		// var request lsp.DidChangeTextDocumentNotification
+		var request lsp.HoverRequest
+		err := json.Unmarshal(contents, &request)
 
+		if err != nil {
+			logger.Printf("Couldn't parse contents: %s", err)
+		}
+		response := lsp.HoverResponse{
+			Response: lsp.Response{
+				RPC: "2.0",
+				ID:  &request.ID,
+			},
+			Result: lsp.HoverResult{
+				Contents: fmt.Sprintf("Character %d; Line %d", request.Params.Position.Character, request.Params.Position.Line),
+			},
+		}
+		writeResponse(writer, response)
+	case "textDocument/codeAction":
+		var request lsp.CodeActionRequest
+		err := json.Unmarshal(contents, &request)
+
+		if err != nil {
+			logger.Printf("Couldn't parse contents: %s", err)
+		}
+
+		logger.Printf("textDocument/codeAction ->  Start %d %d, End %d %d", request.Params.Range.Start.Character, request.Params.Range.Start.Line, request.Params.Range.End.Character, request.Params.Range.End.Line)
+
+		response := lsp.ToUppercaseCodeAction(&request.ID, request)
+
+		writeResponse(writer, response)
 	}
 
 }
@@ -79,4 +107,9 @@ func getLogger(filename string) *log.Logger {
 	}
 
 	return log.New(logfile, "[hey-LISTEN]", log.Ldate|log.Ltime|log.Lshortfile)
+}
+
+func writeResponse(writer io.Writer, msg any) {
+	reply := rpc.EncodeMessage(msg)
+	writer.Write([]byte(reply))
 }

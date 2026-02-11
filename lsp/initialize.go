@@ -30,9 +30,29 @@ type ServerInfo struct {
 	Version string `json:"version"`
 }
 
+type CodeActionKind string
+
+const (
+	CodeActionKindEmpty                 CodeActionKind = ""
+	CodeActionKindQuickFix              CodeActionKind = "quickfix"
+	CodeActionKindRefactor              CodeActionKind = "refactor"
+	CodeActionKindRefactorExtract       CodeActionKind = "refactor.extract"
+	CodeActionKindRefactorInline        CodeActionKind = "refactor.inline"
+	CodeActionKindRefactorRewrite       CodeActionKind = "refactor.rewrite"
+	CodeActionKindSource                CodeActionKind = "source"
+	CodeActionKindSourceOrganizeImports CodeActionKind = "source.organizeImports"
+	CodeActionKindSourceFixAll          CodeActionKind = "source.fixAll"
+)
+
+type CodeActionOptions struct {
+	CodeActionKinds []CodeActionKind
+}
+
 type ServerCapabilities struct {
 	TextDocumentSync int  `json:"textDocumentSync"`
 	HoverProvider    bool `json:"hoverProvider"`
+	// CodeActionProvider *CodeActionOptions `json:"codeActionProvider,omitempty"`
+	CodeActionProvider bool `json:"codeActionProvider"`
 }
 
 func NewInitializeResponse(id int) InitializeResponse {
@@ -43,8 +63,14 @@ func NewInitializeResponse(id int) InitializeResponse {
 		},
 		Result: InitializeResult{
 			Capabilities: ServerCapabilities{
-				TextDocumentSync: 1,
-				HoverProvider:    true,
+				TextDocumentSync:   1,
+				HoverProvider:      true,
+				CodeActionProvider: true,
+				// CodeActionProvider: &CodeActionOptions{
+				// 	CodeActionKinds: []CodeActionKind{
+				// 		CodeActionKindQuickFix,
+				// 	},
+				// },
 			},
 			ServerInfo: ServerInfo{
 				Name:    "Hey, listen!",
