@@ -1,80 +1,18 @@
-[hey-LISTEN]2026/02/11 18:19:05 main.go:18: Hey LISTEN
-[hey-LISTEN]2026/02/11 18:19:05 main.go:37: Received method: initialize
-[hey-LISTEN]2026/02/11 18:19:05 main.go:47: Client Name: Zed, Client Version: 0.222.4+stable.147.b385025df963c9e8c3f74cc4dadb1c4b29b3c6f0
-[hey-LISTEN]2026/02/11 18:19:05 main.go:51: Sent the reply!
-[hey-LISTEN]2026/02/11 18:19:05 main.go:37: Received method: initialized
-[hey-LISTEN]2026/02/11 18:19:05 main.go:37: Received method: workspace/didChangeConfiguration
-[hey-LISTEN]2026/02/11 18:19:05 main.go:37: Received method: textDocument/didOpen
-[hey-LISTEN]2026/02/11 18:19:05 main.go:58: textDocument/didOpen: file:///Users/arturgalstyan/Workspace/hey-listen/TEST.md
-[hey-LISTEN]2026/02/11 18:19:05 main.go:37: Received method: textDocument/codeAction
-[hey-LISTEN]2026/02/11 18:19:05 main.go:94: textDocument/codeAction ->  Start 0 2, End 0 2
-[hey-LISTEN]2026/02/11 18:19:10 main.go:37: Received method: textDocument/codeAction
-[hey-LISTEN]2026/02/11 18:19:10 main.go:94: textDocument/codeAction ->  Start 13 1, End 13 1
-[hey-LISTEN]2026/02/11 18:19:12 main.go:37: Received method: textDocument/codeAction
-[hey-LISTEN]2026/02/11 18:19:12 main.go:94: textDocument/codeAction ->  Start 10 1, End 16 1
-[hey-LISTEN]2026/02/11 18:19:14 main.go:37: Received method: textDocument/didChange
-[hey-LISTEN]2026/02/11 18:19:14 main.go:67: textDocument/didChange: file:///Users/arturgalstyan/Workspace/hey-listen/TEST.md 
-What is a DONKEY?
-[hey-LISTEN]2026/02/11 18:19:15 main.go:37: Received method: textDocument/codeAction
-[hey-LISTEN]2026/02/11 18:19:15 main.go:94: textDocument/codeAction ->  Start 16 1, End 16 1
-[hey-LISTEN]2026/02/11 18:19:17 main.go:37: Received method: textDocument/codeAction
-[hey-LISTEN]2026/02/11 18:19:17 main.go:94: textDocument/codeAction ->  Start 16 1, End 16 1
-[hey-LISTEN]2026/02/11 18:19:17 main.go:37: Received method: textDocument/didChange
-[hey-LISTEN]2026/02/11 18:19:17 main.go:67: textDocument/didChange: file:///Users/arturgalstyan/Workspace/hey-listen/TEST.md 
-What is a donkey?
-[hey-LISTEN]2026/02/11 18:19:17 main.go:37: Received method: textDocument/codeAction
-[hey-LISTEN]2026/02/11 18:19:17 main.go:94: textDocument/codeAction ->  Start 16 1, End 16 1
-[hey-LISTEN]2026/02/11 18:19:18 main.go:37: Received method: textDocument/didChange
-[hey-LISTEN]2026/02/11 18:19:18 main.go:67: textDocument/didChange: file:///Users/arturgalstyan/Workspace/hey-listen/TEST.md 
-What is a DONKEY?
-[hey-LISTEN]2026/02/11 18:19:18 main.go:37: Received method: textDocument/codeAction
-[hey-LISTEN]2026/02/11 18:19:18 main.go:94: textDocument/codeAction ->  Start 16 1, End 16 1
-[hey-LISTEN]2026/02/11 18:19:19 main.go:37: Received method: textDocument/didChange
-[hey-LISTEN]2026/02/11 18:19:19 main.go:67: textDocument/didChange: file:///Users/arturgalstyan/Workspace/hey-listen/TEST.md 
-What is a donkey?
-[hey-LISTEN]2026/02/11 18:19:19 main.go:37: Received method: textDocument/codeAction
-[hey-LISTEN]2026/02/11 18:19:19 main.go:94: textDocument/codeAction ->  Start 16 1, End 16 1
-[hey-LISTEN]2026/02/11 18:19:21 main.go:37: Received method: textDocument/codeAction
-[hey-LISTEN]2026/02/11 18:19:21 main.go:94: textDocument/codeAction ->  Start 0 1, End 17 1
-[hey-LISTEN]2026/02/11 18:19:21 main.go:37: Received method: textDocument/didChange
-[hey-LISTEN]2026/02/11 18:19:21 main.go:67: textDocument/didChange: file:///Users/arturgalstyan/Workspace/hey-listen/TEST.md 
-WHAT IS A DONKEY?
-[hey-LISTEN]2026/02/11 18:19:22 main.go:37: Received method: textDocument/codeAction
-[hey-LISTEN]2026/02/11 18:19:22 main.go:94: textDocument/codeAction ->  Start 0 1, End 17 1
-[hey-LISTEN]2026/02/11 18:19:22 main.go:37: Received method: textDocument/codeAction
-[hey-LISTEN]2026/02/11 18:19:22 main.go:94: textDocument/codeAction ->  Start 16 1, End 16 1
-[hey-LISTEN]2026/02/11 18:19:23 main.go:37: Received method: textDocument/hover
-[hey-LISTEN]2026/02/11 18:19:24 main.go:37: Received method: textDocument/hover
-[hey-LISTEN]2026/02/11 18:19:25 main.go:37: Received method: textDocument/codeAction
-[hey-LISTEN]2026/02/11 18:19:25 main.go:94: textDocument/codeAction ->  Start 8 1, End 8 1
-[hey-LISTEN]2026/02/11 18:19:26 main.go:37: Received method: textDocument/codeAction
-[hey-LISTEN]2026/02/11 18:19:26 main.go:94: textDocument/codeAction ->  Start 10 1, End 10 1
-[hey-LISTEN]2026/02/11 18:19:26 main.go:37: Received method: textDocument/hover
-[hey-LISTEN]2026/02/11 18:19:28 main.go:37: Received method: textDocument/codeAction
-[hey-LISTEN]2026/02/11 18:19:28 main.go:94: textDocument/codeAction ->  Start 0 1, End 17 1
-[hey-LISTEN]2026/02/11 18:19:28 main.go:37: Received method: textDocument/didChange
-[hey-LISTEN]2026/02/11 18:19:28 main.go:67: textDocument/didChange: file:///Users/arturgalstyan/Workspace/hey-listen/TEST.md 
-WHAT IS A DONKEY?
-[hey-LISTEN]2026/02/11 18:19:29 main.go:37: Received method: textDocument/codeAction
-[hey-LISTEN]2026/02/11 18:19:29 main.go:94: textDocument/codeAction ->  Start 0 1, End 17 1
-[hey-LISTEN]2026/02/11 18:19:29 main.go:37: Received method: textDocument/didChange
-[hey-LISTEN]2026/02/11 18:19:29 main.go:67: textDocument/didChange: file:///Users/arturgalstyan/Workspace/hey-listen/TEST.md 
-what is a donkey?
-[hey-LISTEN]2026/02/11 18:19:29 main.go:37: Received method: textDocument/didChange
-[hey-LISTEN]2026/02/11 18:19:29 main.go:67: textDocument/didChange: file:///Users/arturgalstyan/Workspace/hey-listen/TEST.md 
-WHAT IS A DONKEY?
-[hey-LISTEN]2026/02/11 18:19:29 main.go:37: Received method: textDocument/didChange
-[hey-LISTEN]2026/02/11 18:19:29 main.go:67: textDocument/didChange: file:///Users/arturgalstyan/Workspace/hey-listen/TEST.md 
-WHAT IS A DONKEY?
-[hey-LISTEN]2026/02/11 18:19:29 main.go:37: Received method: textDocument/codeAction
-[hey-LISTEN]2026/02/11 18:19:29 main.go:94: textDocument/codeAction ->  Start 0 1, End 0 1
-[hey-LISTEN]2026/02/11 18:19:30 main.go:37: Received method: textDocument/didChange
-[hey-LISTEN]2026/02/11 18:19:30 main.go:67: textDocument/didChange: file:///Users/arturgalstyan/Workspace/hey-listen/TEST.md 
-What is a donkey?
-[hey-LISTEN]2026/02/11 18:19:30 main.go:37: Received method: textDocument/codeAction
-[hey-LISTEN]2026/02/11 18:19:30 main.go:94: textDocument/codeAction ->  Start 0 1, End 0 1
-[hey-LISTEN]2026/02/11 18:19:33 main.go:37: Received method: textDocument/codeAction
-[hey-LISTEN]2026/02/11 18:19:33 main.go:94: textDocument/codeAction ->  Start 0 1, End 17 1
-[hey-LISTEN]2026/02/11 18:19:33 main.go:37: Received method: textDocument/codeAction
-[hey-LISTEN]2026/02/11 18:19:33 main.go:94: textDocument/codeAction ->  Start 0 1, End 0 1
-[hey-LISTEN]2026/02/11 18:19:34 main.go:37: Received method: textDocument/hover
+[hey-LISTEN]2026/02/12 22:08:54 main.go:18: Hey LISTEN
+[hey-LISTEN]2026/02/12 22:08:54 main.go:37: Received method: initialize
+[hey-LISTEN]2026/02/12 22:08:54 main.go:47: Client Name: Zed, Client Version: 0.223.3+stable.152.59dfdea1697030fd39de6c92172ff192d013a984
+[hey-LISTEN]2026/02/12 22:08:54 main.go:51: Sent the reply!
+[hey-LISTEN]2026/02/12 22:08:54 main.go:37: Received method: initialized
+[hey-LISTEN]2026/02/12 22:08:54 main.go:37: Received method: workspace/didChangeConfiguration
+[hey-LISTEN]2026/02/12 22:08:54 main.go:37: Received method: textDocument/didOpen
+[hey-LISTEN]2026/02/12 22:08:54 main.go:58: textDocument/didOpen: file:///Users/arturgalstyan/Workspace/hey-listen/TEST.md
+[hey-LISTEN]2026/02/12 22:08:54 main.go:37: Received method: textDocument/codeAction
+[hey-LISTEN]2026/02/12 22:08:54 main.go:116: textDocument/codeAction ->  Start 0 6, End 0 6
+[hey-LISTEN]2026/02/12 22:08:58 main.go:37: Received method: textDocument/codeAction
+[hey-LISTEN]2026/02/12 22:08:58 main.go:116: textDocument/codeAction ->  Start 0 8, End 0 8
+[hey-LISTEN]2026/02/12 22:08:59 main.go:37: Received method: textDocument/didSave
+[hey-LISTEN]2026/02/12 22:08:59 main.go:37: Received method: textDocument/codeAction
+[hey-LISTEN]2026/02/12 22:08:59 main.go:116: textDocument/codeAction ->  Start 0 8, End 0 8
+[hey-LISTEN]2026/02/12 22:09:01 main.go:37: Received method: textDocument/codeAction
+[hey-LISTEN]2026/02/12 22:09:01 main.go:116: textDocument/codeAction ->  Start 6 7, End 6 7
+[hey-LISTEN]2026/02/12 22:09:01 main.go:37: Received method: textDocument/hover

@@ -66,6 +66,28 @@ func handleMessage(logger *log.Logger, writer io.Writer, method string, contents
 		for _, change := range request.Params.ContentChanges {
 			logger.Printf("textDocument/didChange: %s %s", request.Params.TextDocument.URI, change.Text)
 		}
+	case "textDocument/didSave":
+		var request lsp.DidSaveTextDocumentNotification
+		err := json.Unmarshal(contents, &request)
+
+		if err != nil {
+			logger.Printf("Couldn't parse contents: %s", err)
+		}
+
+		diagnostics := lsp.ContainsDonkeys(request.Params.Text)
+
+		notification := lsp.PublishDiagnosticsNotifications{
+			Notification: lsp.Notification{
+				RPC:    "2.0",
+				Method: "textDocument/publishDiagnostics",
+			},
+			Params: lsp.PublishDiagnosticsParams{
+				URI:         request.Params.TextDocument.URI,
+				Diagnostics: diagnostics,
+			},
+		}
+		writeResponse(writer, notification)
+
 	case "textDocument/hover":
 		var request lsp.HoverRequest
 		err := json.Unmarshal(contents, &request)

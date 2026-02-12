@@ -48,9 +48,18 @@ type CodeActionOptions struct {
 	CodeActionKinds []CodeActionKind
 }
 
+type SaveOptions struct {
+	IncludeText bool `json:"includeText"`
+}
+
+type TextDocumentSyncOptions struct {
+	OpenClose bool        `json:"openClose"`
+	Change    int         `json:"change"`
+	Save      SaveOptions `json:"save"`
+}
 type ServerCapabilities struct {
-	TextDocumentSync int  `json:"textDocumentSync"`
-	HoverProvider    bool `json:"hoverProvider"`
+	TextDocumentSync TextDocumentSyncOptions `json:"textDocumentSync"`
+	HoverProvider    bool                    `json:"hoverProvider"`
 	// CodeActionProvider *CodeActionOptions `json:"codeActionProvider,omitempty"`
 	CodeActionProvider bool `json:"codeActionProvider"`
 }
@@ -63,7 +72,13 @@ func NewInitializeResponse(id int) InitializeResponse {
 		},
 		Result: InitializeResult{
 			Capabilities: ServerCapabilities{
-				TextDocumentSync:   1,
+				TextDocumentSync: TextDocumentSyncOptions{
+					OpenClose: false,
+					Change:    0,
+					Save: SaveOptions{
+						IncludeText: true,
+					},
+				},
 				HoverProvider:      true,
 				CodeActionProvider: true,
 				// CodeActionProvider: &CodeActionOptions{
